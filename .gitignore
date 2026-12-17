@@ -1,0 +1,14 @@
+# Build
+build/
+*.exe
+*.o
+*.obj
+dyqani
+
+# Faturat e gjeneruara
+fatura_*.txt
+
+# IDE
+.vs/
+.vscode/
+*.user
