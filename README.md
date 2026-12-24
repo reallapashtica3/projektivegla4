@@ -1,84 +1,92 @@
-# Dyqani Online (C++)
+# Dyqani Online
 
-Aplikacion konzole në C++ që simulon një dyqan online: katalog produktesh, kërkim, shportë, kode zbritjeje, checkout me metoda pagese dhe ruajtje e faturës në skedar.
+Aplikacion konzole në C++ që simulon një dyqan online. Përdoruesi shfleton produktet, i shton në shportë, aplikon kod zbritjeje, përfundon porosinë dhe e ruan faturën në skedar.
 
-Projekti është zhvilluar për lëndën **Veglat bazë softuerike** (Projekti 4: Menaxhimi i kodit burimor dhe bashkëpunimi në GitHub), Fakulteti i Inxhinierisë Elektrike dhe Kompjuterike, Universiteti i Prishtinës.
-Tema lidhet me punimin tonë nga Projekti 1, *Veglat për shitje online*.
+Projekti 4 në lëndën **Veglat bazë softuerike**, Prof. Ass. Dr. Besmir Sejdiu<br>
+Universiteti i Prishtinës "Hasan Prishtina", Fakulteti i Inxhinierisë Elektrike dhe Kompjuterike
 
-**Profesori:** Prof. Ass. Dr. Besmir Sejdiu
+## Përmbajtja
 
-## Ekipi
+- [Përshkrimi i projektit](#përshkrimi-i-projektit)
+- [Nisja e projektit lokalisht](#nisja-e-projektit-lokalisht)
+- [Si të kontribuoni](#si-të-kontribuoni)
+- [Ekipi dhe pull requests](#ekipi-dhe-pull-requests)
 
-| Anëtari | Pjesa në projekt | Branch |
+## Përshkrimi i projektit
+
+| Opsioni në meny | Funksioni | Skedari |
 |---|---|---|
-| Rea Llapashtica | Struktura, katalogu, shporta, menyja, checkout | `main`, `feature/checkout` |
-| Andi Hyseni | Kërkimi i produkteve | `feature/kerkimi` |
-| Donat Maliqi | Kodet e zbritjes | `feature/zbritja` |
-| Olti Hyseni | Ruajtja e faturës | `feature/fatura` |
+| 1 | Shfaq produktet me çmim dhe stok | `src/Catalog.cpp` |
+| 2 | Kërkon sipas emrit ose kategorisë | `src/search.cpp` |
+| 3, 4, 5 | Shton, heq dhe shfaq produktet në shportë, me kontroll të stokut | `src/Cart.cpp` |
+| 6 | Aplikon kodin e zbritjes: `STUDENT10` (10%) ose `FIEK20` (20%) | `src/discount.cpp` |
+| 7 | Përfundon porosinë: emri, adresa, metoda e pagesës dhe ulja e stokut | `src/Order.cpp` |
+| 8 | Ruan faturën e porosisë së fundit në `fatura_<numri>.txt` | `src/receipt.cpp` |
 
-## Funksionalitetet
+Menyja është në `src/main.cpp`, ndërsa deklarimet e klasave janë në dosjen `include/`. Të dhënat mbahen në memorie, prandaj stoku rikthehet në vlerat fillestare sa herë që niset programi. Pagesa është vetëm simulim.
 
-1. Shfaqja e produkteve me çmim dhe stok
-2. Kërkimi sipas emrit ose kategorisë
-3. Shtimi dhe heqja e produkteve nga shporta (me kontroll të stokut)
-4. Kodet e zbritjes (`STUDENT10`, `FIEK20`)
-5. Checkout: emri, adresa dhe metoda e pagesës (kartë, portofol digjital, transfertë bankare, pagesë në dorëzim)
-6. Ruajtja e faturës në `fatura_<nr>.txt`
+## Nisja e projektit lokalisht
 
-## Struktura
+Nevojiten **Git** dhe një kompajler me mbështetje për **C++17**, p.sh. g++ (në Windows përmes MSYS2/MinGW).
 
-```
-projektivegla4/
-├── include/        # header-at (.h)
-│   ├── Product.h
-│   ├── Catalog.h
-│   ├── Cart.h
-│   └── Order.h
-├── src/            # implementimi (.cpp)
-│   ├── main.cpp      # menyja kryesore
-│   ├── Catalog.cpp   # katalogu dhe stoku
-│   ├── Cart.cpp      # shporta
-│   ├── Order.cpp     # checkout dhe porosia
-│   ├── search.cpp    # kërkimi
-│   ├── discount.cpp  # zbritjet
-│   └── receipt.cpp   # fatura
-├── CMakeLists.txt
-└── README.md
-```
+1. Klononi repository-n:
 
-## Si ta nisni projektin lokalisht
+   ```
+   git clone https://github.com/reallapashtica3/projektivegla4.git
+   cd projektivegla4
+   ```
 
-Kërkohet një kompajler C++17 (g++/MinGW, Clang ose Visual Studio).
+2. Kompajloni:
 
-**Me g++:**
+   ```
+   g++ -std=c++17 -Iinclude src/*.cpp -o dyqani
+   ```
 
-```bash
-git clone <linku-i-repository-t>
-cd projektivegla4
-g++ -std=c++17 -Iinclude src/*.cpp -o dyqani
-./dyqani        # në Windows: dyqani.exe
-```
+3. Nisni programin:
 
-**Me CMake:**
+   ```
+   .\dyqani.exe     (Windows)
+   ./dyqani         (Linux / macOS)
+   ```
 
-```bash
-cmake -S . -B build
-cmake --build build
-./build/dyqani
-```
-
-**Me Visual Studio:** File → Open → Folder, zgjidhni dosjen e projektit (Visual Studio e njeh `CMakeLists.txt`), pastaj Run.
+**Provë e shpejtë:** zgjidhni `3` dhe shtoni produktin `1` me sasi `1`, pastaj `6` me kodin `FIEK20`. Me `5`, totali duhet të jetë 519.20 E në vend të 649.00 E.
 
 ## Si të kontribuoni
 
-1. Merrni versionin më të ri: `git pull origin main`
-2. Krijoni një branch për ndryshimin: `git checkout -b feature/emri-i-vecorise`
-3. Bëni ndryshimet dhe commit me mesazh të qartë, p.sh. `git commit -m "Shto kerkimin sipas kategorise"`
-4. Dërgoni branch-in në GitHub: `git push origin feature/emri-i-vecorise`
-5. Hapni një **Pull Request** drejt `main` dhe kërkoni rishikim nga një anëtar tjetër.
-6. Pas aprovimit, PR bashkohet (merge) në `main`.
+1. Merrni versionin e fundit të `main`:
 
-Rregulla:
-- Mos bëni push direkt në `main`; çdo ndryshim kalon përmes PR.
-- Një branch për një veçori.
-- Kodi duhet të kompajlohet pa gabime para se të hapet PR.
+   ```
+   git checkout main
+   git pull
+   ```
+
+2. Krijoni një branch për ndryshimin tuaj:
+
+   ```
+   git checkout -b feature/emri-i-vecorise
+   ```
+
+3. Bëni ndryshimin, kompajloni dhe provoni programin.
+
+4. Ruajeni me një mesazh që tregon çfarë ndryshon dhe dërgojeni në GitHub:
+
+   ```
+   git add .
+   git commit -m "Shto filtrimin sipas cmimit"
+   git push -u origin feature/emri-i-vecorise
+   ```
+
+5. Hapni një pull request drejt `main` dhe përshkruani ndryshimin. Pas rishikimit nga një anëtar tjetër, bëhet merge.
+
+Për gabime ose ide të reja, hapni një [issue](https://github.com/reallapashtica3/projektivegla4/issues).
+
+## Ekipi dhe pull requests
+
+| Anëtari | Pjesa | Pull request |
+|---|---|---|
+| Rea Llapashtica | Struktura, katalogu, shporta, menyja dhe checkout | [#1](https://github.com/reallapashtica3/projektivegla4/pull/1) |
+| Donat Maliqi | Kodet e zbritjes | [#2](https://github.com/reallapashtica3/projektivegla4/pull/2) |
+| Olti Hyseni | Ruajtja e faturës | [#3](https://github.com/reallapashtica3/projektivegla4/pull/3) |
+| Andi Hyseni | Kërkimi i produkteve | [#4](https://github.com/reallapashtica3/projektivegla4/pull/4) |
+
+I njëjti kod i kërkimit u bashkua edhe përmes [#5](https://github.com/reallapashtica3/projektivegla4/pull/5).
